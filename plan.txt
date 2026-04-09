@@ -1,0 +1,92 @@
+# Tech Corner - E-Commerce Dashboard Implementation Plan
+
+## Overview
+**Project Name:** Tech Corner
+**Niche:** High-end tech products (Laptops, Gaming PCs, MacBooks, Apple Ecosystem, PC Components).
+**Architecture:** React (Vite) + Tailwind CSS + shadcn/ui + Recharts.
+**Data Mode:** Fully static (mock data driven with React state for interactivity).
+
+## 1. Global State & Data Modeling (`src/data/mockData.ts`)
+Create a robust static dataset to power the entire application.
+- **Products:** 
+  - Categories: Gaming PCs, MacBooks, Accessories, Monitors.
+  - Data: ID, Name, Price, Stock, Category, Status.
+  - Images: High-resolution 4K placeholders (e.g., `https://picsum.photos/seed/gaming-pc/1920/1080`, `https://picsum.photos/seed/macbook/1920/1080`).
+- **Orders:** Order ID, Customer ID, Date, Total, Status (Processing, Shipped, Delivered), Items.
+- **Customers:** ID, Name, Email, Avatar, Total Spent, Last Order.
+- **Analytics:** Time-series data for visits, sales, and conversion rates.
+
+## 2. Navigation & Layout Updates
+Update the existing `AppSidebar` to reflect the "Tech Corner" branding and the new module structure:
+- Dashboard (Overview)
+- Orders
+- Products
+- Sales Analytics
+- Customers
+- Shipping
+- Settings
+
+## 3. Page Modules Implementation
+
+### A. Dashboard (Overview)
+- **Metrics Cards:** Total Revenue, Active Visits, Total Orders, Conversion Rate.
+- **Charts:** 
+  - Main Area Chart: Revenue vs. Visits over the last 30 days.
+  - Pie Chart: Sales distribution by category (Apple vs. Gaming PCs).
+- **Recent Activity:** Mini-table of the latest high-value transactions.
+
+### B. Products Module
+- **View:** Responsive Grid and Table toggle.
+- **Features:** 
+  - Search and filter by category (Mac, Windows, Accessories).
+  - "Add Product" modal (updates local React state).
+  - Product cards featuring 4K responsive images (`aspect-video object-cover rounded-lg`).
+  - Stock level indicators (Low Stock warnings).
+
+### C. Orders Module
+- **View:** Comprehensive data table.
+- **Features:**
+  - Status badges with distinct colors (Green for Delivered, Yellow for Processing).
+  - Expandable rows to view order details (which laptop/PC was bought).
+  - Action menu: Mark as shipped, Cancel order, Refund.
+
+### D. Sales Analytics Module
+- **View:** Data-heavy dashboard.
+- **Features:**
+  - Bar charts comparing monthly sales of Apple products vs. Custom Gaming PCs.
+  - Top performing products list.
+  - Customer Acquisition Cost (CAC) and Lifetime Value (LTV) metrics.
+
+### E. Customers Module
+- **View:** User directory.
+- **Features:**
+  - Customer profiles with avatars.
+  - Purchase history timeline.
+  - VIP customer highlighting (spent > $5,000).
+
+### F. Shipping Module
+- **View:** Logistics overview.
+- **Features:**
+  - Carrier distribution (FedEx, UPS, DHL).
+  - Average delivery time metrics.
+  - Map/Region based shipping volume (using static regional data).
+
+### G. Settings Module
+- **View:** Configuration forms.
+- **Features:**
+  - Store details (Name, Logo, Currency).
+  - Tax rates and shipping zones.
+  - Notification preferences (Email/SMS toggles).
+
+## 4. UI/UX & Responsiveness Guidelines
+- **Images:** Use `w-full h-full object-cover` with `aspect-ratio` utilities to ensure 4K images scale perfectly without distortion.
+- **Mobile First:** All tables must have horizontal scrolling (`overflow-x-auto`) or collapse into card views on mobile.
+- **Sidebar:** Collapsible on desktop, off-canvas drawer on mobile.
+- **Theme:** Sleek, tech-focused dark mode by default with neon accents (blue/purple) to fit the gaming/tech aesthetic.
+
+## 5. Execution Steps
+1. Scaffold the `mockData.ts` file with realistic tech products and 4K image seeds.
+2. Update `app-sidebar.tsx` with the new navigation links.
+3. Build out each view component (`ProductsView.tsx`, `OrdersView.tsx`, etc.).
+4. Wire up the `DashboardLayout` to render the correct view based on the selected sidebar item.
+5. Polish responsiveness and animations using `framer-motion` and Tailwind.
